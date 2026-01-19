@@ -1,0 +1,7 @@
+{
+  "name": "Pustaka Bunda & Buah Hati",
+  "description": "A digital library specifically designed for mothers and children, featuring a curated collection of ebooks, reading progress tracking, and an admin dashboard for content management.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

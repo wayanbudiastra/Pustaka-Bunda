@@ -1,0 +1,41 @@
+
+// Prisma Schema for Ebook Library
+// Target Database: PostgreSQL / Supabase
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Category {
+  BUNDA
+  ANAK
+  UMUM
+}
+
+model Ebook {
+  id          String   @id @default(cuid())
+  title       String
+  author      String
+  description String   @db.Text
+  category    Category @default(UMUM)
+  coverUrl    String
+  fileUrl     String
+  viewCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([title])
+  @@index([category])
+}
+
+/*
+Rekomendasi Library PDF Viewer Ringan:
+1. react-pdf-viewer: Sangat modular, didukung pdfjs-dist.
+2. react-pdf: Library paling populer, bagus untuk rendering PDF ke canvas.
+3. Native <iframe> atau <embed>: Paling ringan karena menggunakan PDF viewer bawaan browser.
+*/
